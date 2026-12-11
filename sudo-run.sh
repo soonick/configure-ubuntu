@@ -13,7 +13,6 @@ apt-get update -y
 
 # Install some packages
 apt-get install -y \
-  flameshot \
   gimp \
   git \
   gnome-tweaks \
@@ -36,6 +35,13 @@ apt-get install -y \
   gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0 gnome-system-monitor \
   `# Helper tools used by user-run.sh` \
   jq lsb-release unzip wget
+
+# Install flameshot
+# The version in Ubuntu's repositories has a bug with multiple monitors, so
+# install the most recent stable release from the upstream-recommended PPA.
+add-apt-repository -y ppa:quentiumyt/flameshot
+apt-get update -y
+apt-get install -y flameshot
 
 myself=`logname`
 
