@@ -60,7 +60,7 @@ else
   CURRENT_RELEASE=$(lsb_release -cs)
 
   # Check if current release exists, if not use the previous one
-  release_status=$(curl -s -o /dev/null -w "%{http_code}" "https://download.docker.com/linux/ubuntu/dists/$CURRENT_RELEASE" || true)
+  release_status=$(curl -s -o /dev/null -w "%{http_code}" "https://download.docker.com/linux/ubuntu/dists/$CURRENT_RELEASE/" || true)
   if [ "$release_status" != "200" ]; then
       echo "Release $CURRENT_RELEASE not found, finding latest available..."
       CURRENT_RELEASE=$(
